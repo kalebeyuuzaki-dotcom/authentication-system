@@ -51,6 +51,28 @@ Para garantir a disponibilidade da aplicação contra abusos e ataques de Negaç
 * **Controle de Acesso (*Access Control*):** Implementação de defesa em profundidade para restringir o acesso a endpoints internos via ferramentas como Postman, garantindo que as rotas só fiquem acessíveis se o fluxo lógico anterior for concluído com sucesso.
 * **Confidencialidade das Credenciais:** Uso de variáveis de ambiente (`.env`) para isolar chaves secretas e credenciais do servidor de e-mail (SMTP), garantindo que dados sensíveis nunca fiquem expostos no código-fonte ou em repositórios públicos.
 
+## 🛠️ Tecnologias e Ferramentas Utilizadas
+
+Este projeto foi construído utilizando tecnologias modernas do ecossistema .NET, focando em segurança, desempenho e boas práticas de arquitetura:
+
+### **Backend & Arquitetura**
+* **C# & .NET 10 (ASP.NET Core MVC):** Estrutura principal da aplicação web, utilizando o padrão Model-View-Controller para separação de responsabilidades.
+* **Entity Framework Core:** ORM utilizado para o mapeamento objeto-relacional, controle de versão do esquema via *Migrations* e proteção nativa contra *SQL Injection*.
+* **ASP.NET Core Rate Limiting:** Middleware nativo configurado em camadas (*Sliding Window* e *Token Bucket*) para mitigação de ataques DoS e Brute Force.
+
+### **Segurança & Autenticação**
+* **BCrypt.Net:** Biblioteca utilizada para o *hashing* seguro de senhas com geração automática de *Salt*.
+* **MailKit / SMTP:** Integração de envio de e-mails transacionais para validação de contas e Autenticação Multifator (MFA) via código de 6 dígitos.
+* **DotNetEnv / Variáveis de Ambiente (`.env`):** Gerenciamento seguro e isolamento de credenciais sensíveis (strings de conexão e chaves SMTP).
+
+### **Frontend & Interface**
+* **Razor Views (CSHTML):** Renderização dinâmica das páginas no servidor.
+* **HTML5, CSS3 & JavaScript:** Estruturação, estilização responsiva e interatividade das telas de login, cadastro e bloqueio de IP.
+
+### **DevOps & Infraestrutura**
+* **Git & GitHub:** Controle de versionamento do código-fonte.
+* **GitHub Actions:** Pipeline de CI/CD configurado para automação de build e deploy.
+* **MonsterASP.NET (RunASP):** Hospedagem utilizada para publicação e testes da aplicação em ambiente de produção.
 
 ## 🎯 Por que eu desenvolvi este projeto?
 
