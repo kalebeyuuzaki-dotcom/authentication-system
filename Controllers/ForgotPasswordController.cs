@@ -41,7 +41,7 @@ namespace Portifolio.Controllers
                 return View(nameof(ForgotPassword), model);
             }
 
-            PreRegisterResult result = await _recoverPasswordService.GenerateCodeAndSendEmailAsync(model);
+            ResultPattern result = await _recoverPasswordService.GenerateCodeAndSendEmailAsync(model);
 
             if (!result.IsSuccess)
             {
@@ -95,7 +95,7 @@ namespace Portifolio.Controllers
                 return RedirectToAction(nameof(ConfirmCodePasswordRecover));
             }
 
-            PreRegisterResult result = await _confirmationCodeService.ValidateCodePasswordRecoverAsync(email, code);
+            ResultPattern result = await _confirmationCodeService.ValidateCodePasswordRecoverAsync(email, code);
 
             if (!result.IsSuccess)
             {

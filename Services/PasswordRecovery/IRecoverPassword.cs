@@ -12,6 +12,6 @@ namespace Portifolio.Services.PasswordRecovery
         /// <returns>
         /// Um <see cref="PreRegisterResult"/> indicando se a operação foi bem-sucedida ou se ocorreu alguma falha interna/de envio.
         /// </returns>
-        Task<PreRegisterResult> GenerateCodeAndSendEmailAsync(EmailViewModel model);
+        Task<ResultPattern> GenerateCodeAndSendEmailAsync(EmailViewModel model);
     }
 }

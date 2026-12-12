@@ -19,7 +19,7 @@ namespace Portifolio.Services.PasswordRecovery
             _context = appDbContext;
         }
 
-        public async Task<PreRegisterResult> ValidateCodePasswordRecoverAsync(string email, string code)
+        public async Task<ResultPattern> ValidateCodePasswordRecoverAsync(string email, string code)
         {
             var normalizedEmail = email.Trim().ToLower();
 
@@ -30,17 +30,17 @@ namespace Portifolio.Services.PasswordRecovery
 
             if (request == null)
             {
-                return PreRegisterResult.Failure(InvalidCodeMessage);
+                return ResultPattern.Failure(InvalidCodeMessage);
             }
 
             if (request.AccessFailedCount >= MaxFailedAttempts)
             {
-                return PreRegisterResult.Failure(MaxAttemptsMessage);
+                return ResultPattern.Failure(MaxAttemptsMessage);
             }
 
             if (request.ExpiresAt < DateTime.UtcNow)
             {
-                return PreRegisterResult.Failure(ExpiredCodeMessage);
+                return ResultPattern.Failure(ExpiredCodeMessage);
             }
 
             if (request.VerificationCode != code)
@@ -48,10 +48,10 @@ namespace Portifolio.Services.PasswordRecovery
                 return await RegisterFailedAttemptAsync(request);
             }
 
-            return PreRegisterResult.Success();
+            return ResultPattern.Success();
         }
 
-        private async Task<PreRegisterResult> RegisterFailedAttemptAsync(RecoverPasswordRequest request)
+        private async Task<ResultPattern> RegisterFailedAttemptAsync(RecoverPasswordRequest request)
         {
             request.AccessFailedCount += 1;
             await _context.SaveChangesAsync();
@@ -59,8 +59,8 @@ namespace Portifolio.Services.PasswordRecovery
             var remainingAttempts = MaxFailedAttempts - request.AccessFailedCount;
 
             return remainingAttempts <= 0
-                ? PreRegisterResult.Failure(MaxAttemptsMessage)
-                : PreRegisterResult.Failure(InvalidCodeMessage);
+                ? ResultPattern.Failure(MaxAttemptsMessage)
+                : ResultPattern.Failure(InvalidCodeMessage);
         }
     }
 }

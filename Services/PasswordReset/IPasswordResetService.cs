@@ -10,6 +10,6 @@ namespace Portifolio.Services.PasswordReset
         /// </summary>
         /// <param name="model">Modelo para salvar nova senha, contendo (ex.: E-mail, Nova Senha e Confirmar Nova Senha).</param>
         /// <returns>Retorna um result pattern true, indicando sucesso, ou false com mensagem descritiva de erro.</returns>
-        Task<PreRegisterResult> SaveNewPasswordAsync(ResetPasswordViewModel model);
+        Task<ResultPattern> SaveNewPasswordAsync(ResetPasswordViewModel model);
     }
 }

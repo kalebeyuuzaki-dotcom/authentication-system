@@ -66,7 +66,7 @@ namespace Portifolio.Controllers
                 return View(nameof(ResetPassword), model);
             }
 
-            PreRegisterResult result = await _passwordResetService.SaveNewPasswordAsync(model);
+            ResultPattern result = await _passwordResetService.SaveNewPasswordAsync(model);
 
             if (!result.IsSuccess)
             {

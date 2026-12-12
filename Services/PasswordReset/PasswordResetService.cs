@@ -16,7 +16,7 @@ namespace Portifolio.Services.PasswordReset
             _context = context;
         }
 
-        public async Task<PreRegisterResult> SaveNewPasswordAsync(ResetPasswordViewModel model)
+        public async Task<ResultPattern> SaveNewPasswordAsync(ResetPasswordViewModel model)
         {
             string normalizedEmail = model.Email.ToLower();
             string hashPassword = BCrypt.Net.BCrypt.HashPassword(model.NewPassword);
@@ -26,15 +26,15 @@ namespace Portifolio.Services.PasswordReset
 
             if (request == null)
             {
-                return PreRegisterResult.Failure(FailOperationSQL);
+                return ResultPattern.Failure(FailOperationSQL);
             }
 
             if (!await TrySaveNewPasswordAsync(request, hashPassword))
             {
-                return PreRegisterResult.Failure(FailOperationSQL);
+                return ResultPattern.Failure(FailOperationSQL);
             }
 
-            return PreRegisterResult.Success();
+            return ResultPattern.Success();
 
         }
 

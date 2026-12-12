@@ -20,7 +20,7 @@ namespace Portifolio.Services.Register
             _context = appDbContext;
         }
 
-        public async Task<PreRegisterResult> VerifyCodeAndCreateUserAccountAsync(string email, string code)
+        public async Task<ResultPattern> VerifyCodeAndCreateUserAccountAsync(string email, string code)
         {
             var normalizedEmail = email.ToLower();
 
@@ -32,17 +32,17 @@ namespace Portifolio.Services.Register
 
             if (preRegister == null)
             {
-                return PreRegisterResult.Failure(InvalidCodeMessage);
+                return ResultPattern.Failure(InvalidCodeMessage);
             }
 
             if (preRegister.AccessFailedCount >= MaxFailedAttempts)
             {
-                return PreRegisterResult.Failure(MaxAttemptsMessage);
+                return ResultPattern.Failure(MaxAttemptsMessage);
             }
 
             if (preRegister.ExpiresAt < DateTime.UtcNow)
             {
-                return PreRegisterResult.Failure(ExpiredCodeMessage);
+                return ResultPattern.Failure(ExpiredCodeMessage);
             }
 
             if (preRegister.VerificationCode != code)
@@ -53,7 +53,7 @@ namespace Portifolio.Services.Register
             return await CreateUserAsync(preRegister);
         }
 
-        private async Task<PreRegisterResult> RegisterFailedAttemptAsync(PreRegisterRequest preRegister)
+        private async Task<ResultPattern> RegisterFailedAttemptAsync(PreRegisterRequest preRegister)
         {
             preRegister.AccessFailedCount += 1;
             await _context.SaveChangesAsync();
@@ -61,11 +61,11 @@ namespace Portifolio.Services.Register
             var remainingAttempts = MaxFailedAttempts - preRegister.AccessFailedCount;
 
             return remainingAttempts <= 0
-                ? PreRegisterResult.Failure(MaxAttemptsMessage)
-                : PreRegisterResult.Failure($"Código inválido. Tente novamente.");
+                ? ResultPattern.Failure(MaxAttemptsMessage)
+                : ResultPattern.Failure($"Código inválido. Tente novamente.");
         }
 
-        private async Task<PreRegisterResult> CreateUserAsync(PreRegisterRequest preRegister)
+        private async Task<ResultPattern> CreateUserAsync(PreRegisterRequest preRegister)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
 
@@ -83,12 +83,12 @@ namespace Portifolio.Services.Register
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
                 
-                return PreRegisterResult.Success();
+                return ResultPattern.Success();
             }
             catch
             {
                 await transaction.RollbackAsync();
-                return PreRegisterResult.Failure(FailOperationSQL);
+                return ResultPattern.Failure(FailOperationSQL);
             }
         }
     }

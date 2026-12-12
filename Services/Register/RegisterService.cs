@@ -25,13 +25,13 @@ namespace Portifolio.Services.Register
             _backgroundJobClient = backgroundJobClient;
         }
 
-        public async Task<PreRegisterResult> GenerateCodeAndSentEmailAsync(RegisterViewModel model)
+        public async Task<ResultPattern> GenerateCodeAndSentEmailAsync(RegisterViewModel model)
         {
             var normalizedEmail = model.Email.ToLower();
 
             if (await _context.Users.AnyAsync(u => u.Email == normalizedEmail))
             {
-                return PreRegisterResult.Success();
+                return ResultPattern.Success();
             }
 
             var request = CreatePreRegisterRequest(model, normalizedEmail);
@@ -55,10 +55,10 @@ namespace Portifolio.Services.Register
             }
             catch
             {
-                return PreRegisterResult.Failure(FailOperationSQL);
+                return ResultPattern.Failure(FailOperationSQL);
             }
 
-            return PreRegisterResult.Success();
+            return ResultPattern.Success();
         }
 
         private static PreRegisterRequest CreatePreRegisterRequest(RegisterViewModel model, string email)

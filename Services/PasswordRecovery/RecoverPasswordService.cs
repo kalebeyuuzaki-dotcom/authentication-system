@@ -24,13 +24,13 @@ namespace Portifolio.Services.PasswordRecovery
             _backgroundJobClient = backgroundJobClient;
         }
 
-        public async Task<PreRegisterResult> GenerateCodeAndSendEmailAsync(EmailViewModel model)
+        public async Task<ResultPattern> GenerateCodeAndSendEmailAsync(EmailViewModel model)
         {
             string normalizedEmail = model.Email.ToLower();
 
             if (!await _context.Users.AnyAsync(u => u.Email == normalizedEmail))
             {
-                return PreRegisterResult.Success();
+                return ResultPattern.Success();
             }
 
             var verificationCode = GenerateCodeHelper.GenerateConfirmationCode();
@@ -53,10 +53,10 @@ namespace Portifolio.Services.PasswordRecovery
             }
             catch
             {
-                return PreRegisterResult.Failure(FailOperationSQL);
+                return ResultPattern.Failure(FailOperationSQL);
             }
 
-            return PreRegisterResult.Success();
+            return ResultPattern.Success();
         }
     }
 }
